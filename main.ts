@@ -274,7 +274,7 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
     const spent = holding.cost_lamports;
     const x = spent > 0n ? (Number(holding.token_amount) * price) / Number(spent) : 0;
     if (x < (info.lane === 2 ? 1.4 : ADD_MIN_X)) continue;
-    const seat = BigInt(Math.round((info.lane === 2 ? 0.2 : SEAT_FRAC) * equity));
+    const seat = BigInt(Math.round((info.lane === 2 ? 0.12 : SEAT_FRAC) * equity));
     const want = seat - spent;
     if (want < BigInt(Math.round(MIN_BUY_SOL * SOL))) continue;
     const cap = state.maxBuyLamports(mint);
